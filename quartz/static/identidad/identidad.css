@@ -128,3 +128,18 @@ html:is([data-theme=dark],[saved-theme=dark]) a.saltar{background:#f2f0ea;color:
 :root:has(#ec-identidad-css[data-tema=auto]):not([data-theme=light]):not([saved-theme=light]) a.saltar{background:#f2f0ea;color:#171719}
 :root:has(#ec-identidad-css[data-tema=auto]):not([data-theme=light]):not([saved-theme=light]) .par-bar div{color:#171719}
 }
+
+/* Contador y selector de idioma de la barra común (29-11-2026). */
+.ec-identidad{flex-wrap:wrap}
+.ec-extra{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.ec-identidad .ec-idioma{display:inline-flex;align-items:center;gap:2px;border:1px solid #414144;border-radius:999px;padding:3px 4px 3px 9px}
+.ec-identidad .ec-idioma svg{width:16px;height:16px;color:#bdbdb8;margin-right:4px}
+.ec-identidad .ec-idioma a{padding:3px 9px;border-radius:999px;font-size:.8125rem;font-weight:650;color:#f2f0ea}
+.ec-identidad .ec-idioma a[aria-current]{background:#f2f0ea!important;color:#171719!important}
+.ec-identidad .ec-contador{display:inline-flex;gap:14px}
+.ec-identidad .ec-c{display:inline-flex;align-items:center;gap:6px;color:#bdbdb8;font-size:.8125rem}
+.ec-identidad .ec-c svg{width:28px;height:28px;padding:5px;box-sizing:border-box;border-radius:50%;background:#202022;border:1.5px solid #79797e;color:#f2f0ea}
+.ec-identidad .ec-c b{color:#f2f0ea;font-family:Figtree,Arial,sans-serif;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.ec-identidad .ec-c small{display:none}}
+/* Círculos del contador de la Ruta: icono claro sobre grafito. */
+.ec-portada .circ,.portada.ec-portada .circ{background:linear-gradient(#202022,#202022) padding-box,linear-gradient(180deg,#bfd4ed,#79797e) border-box!important;color:#f2f0ea!important}
