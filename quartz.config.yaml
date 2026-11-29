@@ -15,8 +15,8 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Source Serif 4
-      body: Source Sans 3
+      header: Figtree
+      body: Inter
       code: IBM Plex Mono
     colors:
       lightMode:
