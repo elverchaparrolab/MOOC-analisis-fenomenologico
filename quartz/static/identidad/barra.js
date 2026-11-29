@@ -1,8 +1,9 @@
 /* Barra común del ecosistema: contador de visitas y selector de idioma.
    No guarda datos personales: solo suma una visita por sesión en abacus.jasoncameron.dev. */
 (function () {
+ function montar() {
   var barra = document.querySelector('.ec-identidad');
-  if (!barra) return;
+  if (!barra || barra.querySelector('.ec-extra')) return;
   var nav = barra.querySelector('nav');
   var extra = document.createElement('div');
   extra.className = 'ec-extra';
@@ -34,7 +35,9 @@
   /* Contador, salvo en la Ruta, que ya tiene el suyo en la portada. */
   if (document.getElementById('visTotal')) return;
   var seg = location.pathname.split('/').filter(Boolean);
-  var ns = 'ec-' + (seg.slice(0, 2).join('-').replace(/\.html$/, '') || 'inicio').replace(/[^a-z0-9-]/gi, '').toLowerCase();
+  /* Un contador por laboratorio: en el jardín, las páginas de static/ cuentan aparte. */
+  var partes = seg[1] === 'static' ? seg.slice(0, 3) : seg.slice(0, 1);
+  var ns = 'ec-' + (partes.join('-').replace(/\.html$/, '') || 'inicio').replace(/[^a-z0-9-]/gi, '').toLowerCase();
   var cont = document.createElement('div');
   cont.className = 'ec-contador'; cont.setAttribute('aria-label', 'Visitas de este laboratorio');
   cont.innerHTML = '<span class="ec-c" title="Visitas desde que se publicó">' + ojo + '<b data-k="t">—</b><small>Visitas</small></span>' +
@@ -55,4 +58,8 @@
     cont.querySelector('[data-k=h]').textContent = f(v[1]);
     cont.setAttribute('aria-label', 'Visitas: ' + f(v[0]) + '; hoy: ' + f(v[1]));
   });
+ }
+ montar();
+ /* Quartz cambia de página sin recargar: volver a montar tras cada navegación. */
+ document.addEventListener('nav', montar);
 })();
