@@ -27,7 +27,7 @@ export const DefaultFrame: PageFrame = {
       <>
         <div class="left sidebar">
           <section class="mooc-author" aria-label="Autor del laboratorio">
-            <a href="https://elverchaparrolab.wordpress.com/acerca-de/" aria-label="Perfil de Elver Chaparro Cardozo">
+            <a href="https://elverchaparro.com/acerca-de/" aria-label="Perfil de Elver Chaparro Cardozo">
               <img src={`${root}/static/elver-chaparro-cardozo.jpg`} alt="Elver Chaparro Cardozo" width="128" height="128" />
             </a>
             <p><strong>Elver Chaparro Cardozo</strong><br />Autor del laboratorio · Docente</p>
@@ -50,8 +50,8 @@ export const DefaultFrame: PageFrame = {
           <div class="page-header">
             <nav class="mooc-return-links" aria-label="Regresar y explorar">
               <a href={root}>← Laboratorio</a>
-              <a href="https://elverchaparrolab.wordpress.com/">Sitio principal</a>
-              <a href="https://elverchaparrolab.wordpress.com/contenido/">Contenidos y herramientas</a>
+              <a href="https://elverchaparro.com/">Sitio principal</a>
+              <a href="https://elverchaparro.com/contenido/">Contenidos y herramientas</a>
               <a href="https://elverchaparrolab.github.io/elver.chaparro-LAB/">Jardín digital</a>
             </nav>
             <p class="mooc-autoria">
