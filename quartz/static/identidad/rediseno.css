@@ -135,3 +135,9 @@ html.ec-rediseno .contador.al-pie .circ{display:none!important}
 html.ec-rediseno .contador.al-pie :is(.cnum,[id^=vis]){font-size:.9rem!important;font-weight:500;color:#1E1F22!important;font-family:"Alegreya Sans",Arial,sans-serif!important}
 html.ec-rediseno .contador.al-pie :is(.clab){color:#5E5C57!important;font-size:.85rem!important;margin-right:8px}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(footer,.lab-footer) :is(strong,b){color:#1E1F22!important}
+
+/* Sello Investigium Lab (2026-12-04) */
+html.ec-rediseno .ec-investigium{display:flex;align-items:center;gap:24px;max-width:760px;margin:40px auto 8px;padding:28px 0 8px;border-top:1px solid #d9d6ce;text-align:left}
+html.ec-rediseno .ec-investigium img{width:150px;height:auto;flex:0 0 auto;filter:none}
+html.ec-rediseno .ec-investigium p{margin:0;font-size:15px;line-height:1.55;color:#3a3a38}
+@media(max-width:560px){html.ec-rediseno .ec-investigium{flex-direction:column;text-align:center;gap:12px}}
