@@ -115,6 +115,9 @@ html.ec-rediseno .ec-contador.al-pie svg{width:15px!important;height:15px!import
 html.ec-rediseno .ec-contador.al-pie b{font-weight:500;color:#1E1F22!important;margin-right:3px;font-family:"Alegreya Sans",Arial,sans-serif!important}
 
 /* Pie claro, como en elverchaparro.com */
+html.ec-rediseno :is(footer,.lab-footer){grid-column:1/-1;position:relative;z-index:10}
+html.ec-rediseno .wrap>footer{box-shadow:0 0 0 100vmax #ECE9E2!important;clip-path:inset(0 -100vmax)!important}
+html.ec-rediseno nav.toc{z-index:1}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(footer,.lab-footer){background:#ECE9E2!important;color:#2C2D30!important}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(footer,.lab-footer) a:not(.cc-pill){color:#1E1F22!important}
 
