@@ -209,3 +209,12 @@ html.ec-rediseno .confirm-dialog{max-height:calc(100dvh - 32px)!important}
 @media(hover:none){
  html.ec-rediseno :is(.circ,.herr,.paso-r>a,.ubox,.pj-map .n,.m-nodo):hover{transform:none!important}
 }
+/* Pulido final UX/contraste 2026-12-05 */
+html.ec-rediseno .ec-lab-banda .ec-contador-top{gap:22px}
+html.ec-rediseno .ec-lab-banda .ec-c{gap:7px}
+@media(max-width:900px){
+ html.ec-rediseno .bot-abrir{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:600px){
+ html.ec-rediseno .ec-identidad .volver,html.ec-rediseno .ec-identidad a.regreso{display:none!important}
+}
