@@ -62,6 +62,15 @@ html.ec-rediseno .ec-identidad nav a[href*="metodologias"]{background:#2E6B47!im
 html.ec-rediseno .ec-identidad nav a[href*="metodologias"]:hover{background:#245538!important}
 html.ec-rediseno .ec-identidad nav a em{color:#B23A2E;font-style:italic}
 html.ec-rediseno .ec-identidad .ec-contador{display:none!important}
+html.ec-rediseno .ec-lab-banda{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;background:var(--lab);color:#1E1F22;padding:12px max(20px,calc((100vw - 1280px)/2));border-bottom:1px solid rgba(30,31,34,.14)}
+html.ec-rediseno .ec-lab-banda .ec-lab-titulo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+html.ec-rediseno .ec-lab-banda .ec-lab-kicker{font-family:"Alegreya Sans",Arial,sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(30,31,34,.72)}
+html.ec-rediseno .ec-lab-banda .ec-lab-nombre{font-family:"Alegreya",Georgia,serif;font-size:1.35rem;font-weight:600;line-height:1.2;color:#1E1F22}
+html.ec-rediseno .ec-lab-banda .ec-contador-top{display:inline-flex;align-items:center;gap:16px;background:#FBFAF7;color:#1E1F22;padding:6px 16px;border-radius:999px;border:1px solid rgba(30,31,34,.15)}
+html.ec-rediseno .ec-lab-banda .ec-c{display:inline-flex;align-items:baseline;gap:6px;font-size:.92rem;color:#5E5C57}
+html.ec-rediseno .ec-lab-banda .ec-c svg{width:17px;height:17px;color:#2E6B47;vertical-align:-2px;align-self:center}
+html.ec-rediseno .ec-lab-banda .ec-c b{font-family:"Alegreya",Georgia,serif;font-size:1.3rem;font-weight:700;color:#2E6B47;font-variant-numeric:tabular-nums;line-height:1}
+html.ec-rediseno .ec-lab-banda .ec-c small{font-size:.82rem;color:#5E5C57;font-weight:500}
 html.ec-rediseno .ec-identidad .ec-idioma{background:transparent!important;border:1px solid #D8D4CC!important}
 html.ec-rediseno .ec-identidad .ec-idioma svg{color:#5E5C57!important}
 html.ec-rediseno .ec-identidad .ec-idioma a{color:#1E1F22!important;min-height:36px;padding:0 10px;display:inline-flex;align-items:center}

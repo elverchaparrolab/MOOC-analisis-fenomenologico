@@ -83,7 +83,7 @@
  var src = (document.currentScript && document.currentScript.src) || '';
  var base = src ? src.replace(/barra\.js.*$/, '') : '';
  if (base && !document.querySelector('link[href*="rediseno.css"]')) {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261204c';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261205a';
   document.head.appendChild(l);
  }
  root.classList.add('ec-rediseno');
@@ -101,22 +101,34 @@
    }
    var nav = barra.querySelector('nav');
    if (nav) nav.innerHTML = '<a href="https://elverchaparro.com/metodologias/">Laboratorios</a><a href="https://atlasiconoclash.org/">Atlas Icono<em>clash</em></a><a href="https://elverchaparro.com/">Sitio principal</a>';
-   if (lab && marca) {
-    var chip = document.createElement('span');
-    chip.className = 'ec-lab-chip'; chip.textContent = lab[2];
-    marca.insertAdjacentElement('afterend', chip);
+   if (lab && !document.querySelector('.ec-lab-banda')) {
+    var banda = document.createElement('div');
+    banda.className = 'ec-lab-banda';
+    banda.innerHTML = '<p class="ec-lab-titulo"><span class="ec-lab-kicker">Laboratorio</span><span class="ec-lab-nombre">' + lab[2] + '</span></p><div class="ec-contador-top" aria-label="Visitas de este laboratorio"></div>';
+    barra.insertAdjacentElement('afterend', banda);
    }
   }
   /* Enlaces viejos al sitio */
   [].forEach.call(document.querySelectorAll('a[href^="https://elverchaparrolab.wordpress.com"]'), function (a) {
    a.href = a.href.replace('https://elverchaparrolab.wordpress.com', 'https://elverchaparro.com');
   });
-  /* Contador al pie */
-  var cont = document.querySelector('.ec-contador'), pie = document.querySelector('footer') || document.querySelector('main') || document.body;
-  if (cont && pie && !cont.classList.contains('al-pie')) { cont.classList.add('al-pie'); (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(cont); }
-  /* La Ruta de IA tiene su propio contador en la portada: también al pie */
-  var c2 = document.querySelector('.contador');
-  if (c2 && pie && !c2.classList.contains('al-pie')) { c2.classList.add('al-pie'); (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(c2); }
+  /* Contador arriba en la franja de color del laboratorio */
+  var cont = document.querySelector('.ec-contador'), topBox = document.querySelector('.ec-contador-top');
+  if (cont && topBox && cont.parentNode !== topBox) { topBox.appendChild(cont); }
+  /* Si es la Ruta IA (tiene #visTotal propio en portada), enlazar sus cifras en la franja superior */
+  var vt = document.getElementById('visTotal'), vh = document.getElementById('visHoy');
+  if (!cont && topBox && vt && !topBox.dataset.ruta) {
+   topBox.dataset.ruta = '1';
+   var ojo = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+   var cal = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>';
+   topBox.innerHTML = '<span class="ec-c">' + ojo + '<b data-r="t">' + (vt.textContent || '—') + '</b><small>Visitas</small></span><span class="ec-c">' + cal + '<b data-r="h">' + (vh ? vh.textContent : '—') + '</b><small>Hoy</small></span>';
+   var sync = function () {
+    var bt = topBox.querySelector('[data-r=t]'), bh = topBox.querySelector('[data-r=h]');
+    if (bt && vt) bt.textContent = vt.textContent;
+    if (bh && vh) bh.textContent = vh.textContent;
+   };
+   setTimeout(sync, 1200); setTimeout(sync, 3000);
+  }
  }
  function revelar() {
   if (!('IntersectionObserver' in window)) return;
