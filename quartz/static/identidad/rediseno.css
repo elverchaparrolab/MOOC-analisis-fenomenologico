@@ -71,6 +71,7 @@ html.ec-rediseno .ec-lab-banda .ec-c{display:inline-flex;align-items:baseline;ga
 html.ec-rediseno .ec-lab-banda .ec-c svg{width:17px;height:17px;color:#2E6B47;vertical-align:-2px;align-self:center}
 html.ec-rediseno .ec-lab-banda .ec-c b{font-family:"Alegreya",Georgia,serif;font-size:1.3rem;font-weight:700;color:#2E6B47;font-variant-numeric:tabular-nums;line-height:1}
 html.ec-rediseno .ec-lab-banda .ec-c small{font-size:.82rem;color:#5E5C57;font-weight:500}
+html.ec-rediseno .portada .contador{display:none!important}
 html.ec-rediseno .ec-identidad .ec-idioma{background:transparent!important;border:1px solid #D8D4CC!important}
 html.ec-rediseno .ec-identidad .ec-idioma svg{color:#5E5C57!important}
 html.ec-rediseno .ec-identidad .ec-idioma a{color:#1E1F22!important;min-height:36px;padding:0 10px;display:inline-flex;align-items:center}
@@ -149,17 +150,18 @@ html.ec-rediseno .contador.al-pie :is(.cnum,[id^=vis]){font-size:.9rem!important
 html.ec-rediseno .contador.al-pie :is(.clab){color:#5E5C57!important;font-size:.85rem!important;margin-right:8px}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(footer,.lab-footer) :is(strong,b){color:#1E1F22!important}
 
-/* Creative Commons en negro editorial uniforme */
-html.ec-rediseno :is(footer,.lab-footer) .cc,html.ec-rediseno :is(footer,.lab-footer) .lic{color:#1E1F22!important;border-color:#D8D4CC!important}
+/* Creative Commons en negro editorial uniforme (diseño unificado en todos los laboratorios) */
+html.ec-rediseno :is(footer,.lab-footer) :is(.cc,.lic,.license-notice){display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding:16px 18px;border:1px solid #D8D4CC!important;border-radius:8px;background:#FBFAF7!important;color:#1E1F22!important}
+html.ec-rediseno :is(footer,.lab-footer) :is(.cc,.lic,.license-notice) p{margin:0;flex:1 1 320px;font-size:.9rem;line-height:1.5;color:#1E1F22!important}
 html.ec-rediseno :is(footer,.lab-footer) .cc-badge rect{fill:#1E1F22!important}
 html.ec-rediseno :is(footer,.lab-footer) .cc-badge circle{fill:#FBFAF7!important}
 html.ec-rediseno :is(footer,.lab-footer) .cc-badge text{fill:#FBFAF7!important}
 html.ec-rediseno :is(footer,.lab-footer) .cc-badge text:first-of-type{fill:#1E1F22!important}
-html.ec-rediseno :is(footer,.lab-footer) .lic .cc,html.ec-rediseno :is(footer,.lab-footer) .cc-pill{display:inline-block;background:#1E1F22!important;color:#FBFAF7!important;padding:6px 12px;border-radius:6px;font-weight:700;font-size:.82rem;letter-spacing:.03em;white-space:nowrap}
+html.ec-rediseno :is(footer,.lab-footer) .lic .cc,html.ec-rediseno :is(footer,.lab-footer) .cc-pill{display:inline-block;background:#1E1F22!important;color:#FBFAF7!important;padding:8px 14px;border-radius:6px;font-weight:700;font-size:.82rem;letter-spacing:.03em;white-space:nowrap;text-decoration:none!important}
 
 /* Sello Investigium Lab (2026-12-04) */
 html.ec-rediseno .ec-investigium{display:flex;align-items:center;gap:24px;max-width:760px;margin:40px auto 8px;padding:28px 0 8px;border-top:1px solid #d9d6ce;text-align:left}
-html.ec-rediseno .ec-investigium img{width:150px;height:auto;flex:0 0 auto;filter:none}
+html.ec-rediseno .ec-investigium img{width:210px;height:auto;flex:0 0 auto;filter:none}
 html.ec-rediseno .ec-investigium p{margin:0;font-size:15px;line-height:1.55;color:#1E1F22}
 @media(max-width:560px){html.ec-rediseno .ec-investigium{flex-direction:column;text-align:center;gap:12px}}
 

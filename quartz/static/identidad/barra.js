@@ -152,7 +152,7 @@
   var pies = [].filter.call(document.querySelectorAll('footer'), function (f) { return !f.closest('article,.excard,.card,details'); });
   var pie = pies[pies.length - 1] || document.querySelector('main') || document.body;
   var d = document.createElement('div'); d.className = 'ec-investigium';
-  d.innerHTML = '<img src="' + base + 'logo-investigium-lab.png" alt="Investigium Lab, consultoría en investigación cualitativa" width="150" height="135">' +
+  d.innerHTML = '<img src="' + base + 'logo-investigium-lab.svg" alt="Investigium Lab, consultoría en investigación cualitativa" width="210" height="34">' +
    '<p>Este laboratorio hace parte de <b>Investigium Lab</b>, la línea de servicios de investigación académica de Elver Chaparro Cardozo.</p>';
   (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(d);
  }
