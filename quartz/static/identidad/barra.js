@@ -138,36 +138,49 @@
    };
    setTimeout(sync, 1200); setTimeout(sync, 3000);
   }
-  /* Calendario en el color del laboratorio si la pagina no trae #cal propio */
-  if (!document.getElementById('cal') && !document.querySelector('.ec-cal-auto')) {
-   var bandaEl = document.querySelector('.ec-lab-banda');
-   var destino = document.querySelector('main') || (bandaEl && bandaEl.parentNode);
-   if (destino) {
-    var meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-    var diasSem = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-    var hoy = new Date(), vY = hoy.getFullYear(), vM = hoy.getMonth();
-    var w = document.createElement('div'); w.className = 'ec-cal-wrap';
-    var box = document.createElement('section'); box.className = 'ec-cal-auto'; box.setAttribute('aria-label', 'Calendario');
-    w.appendChild(box);
-    if (destino.tagName === 'MAIN') destino.insertAdjacentElement('beforebegin', w);
-    else if (bandaEl) bandaEl.insertAdjacentElement('afterend', w);
-    var pintarCal = function () {
-     var primero = new Date(vY, vM, 1), offset = (primero.getDay() + 6) % 7, total = new Date(vY, vM + 1, 0).getDate();
-     var celdas = '';
-     for (var k = 0; k < offset; k++) celdas += '<span></span>';
-     for (var d = 1; d <= total; d++) {
-      var esHoy = (vY === hoy.getFullYear() && vM === hoy.getMonth() && d === hoy.getDate());
-      celdas += '<span' + (esHoy ? ' class="es-hoy"' : '') + '>' + d + '</span>';
-     }
-     box.innerHTML = '<div class="cal-hoy"><span class="cal-num">' + hoy.getDate() + '</span><div><span class="cal-dsem">' + diasSem[hoy.getDay()] + '</span><span class="cal-mes">' + meses[hoy.getMonth()] + ' de ' + hoy.getFullYear() + '</span></div></div>' +
-      '<div class="cal-cab"><button type="button" data-cal="-1" aria-label="Mes anterior">‹</button><span>' + meses[vM] + ' de ' + vY + '</span><button type="button" data-cal="1" aria-label="Mes siguiente">›</button></div>' +
-      '<div class="cal-sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>' +
-      '<div class="cal-dias">' + celdas + '</div>';
-     box.querySelector('[data-cal="-1"]').onclick = function () { vM--; if (vM < 0) { vM = 11; vY--; } pintarCal(); };
-     box.querySelector('[data-cal="1"]').onclick = function () { vM++; if (vM > 11) { vM = 0; vY++; } pintarCal(); };
-    };
-    pintarCal();
-   }
+  /* Calendario desplegable en la franja superior (sin alterar la retícula de cada app) */
+  var bandaEl = document.querySelector('.ec-lab-banda');
+  if (bandaEl && !bandaEl.querySelector('.ec-cal-btn')) {
+   var meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+   var mCorto = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+   var diasSem = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+   var hoy = new Date(), vY = hoy.getFullYear(), vM = hoy.getMonth();
+   var calIco = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+   var btnCal = document.createElement('button');
+   btnCal.type = 'button'; btnCal.className = 'ec-cal-btn'; btnCal.setAttribute('aria-expanded', 'false');
+   btnCal.innerHTML = calIco + '<span>' + hoy.getDate() + ' ' + mCorto[hoy.getMonth()] + ' ' + hoy.getFullYear() + '</span>';
+   var pop = document.createElement('div'); pop.className = 'ec-cal-pop'; pop.hidden = true;
+   var box = document.createElement('section'); box.className = 'ec-cal-auto'; box.setAttribute('aria-label', 'Calendario');
+   pop.appendChild(box);
+   var topBox2 = bandaEl.querySelector('.ec-contador-top');
+   if (topBox2) topBox2.insertAdjacentElement('beforebegin', btnCal); else bandaEl.appendChild(btnCal);
+   bandaEl.appendChild(pop);
+   var pintarCal = function () {
+    var primero = new Date(vY, vM, 1), offset = (primero.getDay() + 6) % 7, total = new Date(vY, vM + 1, 0).getDate();
+    var celdas = '';
+    for (var k = 0; k < offset; k++) celdas += '<span></span>';
+    for (var d = 1; d <= total; d++) {
+     var esHoy = (vY === hoy.getFullYear() && vM === hoy.getMonth() && d === hoy.getDate());
+     celdas += '<span' + (esHoy ? ' class="es-hoy"' : '') + '>' + d + '</span>';
+    }
+    box.innerHTML = '<div class="cal-hoy"><span class="cal-num">' + hoy.getDate() + '</span><div><span class="cal-dsem">' + diasSem[hoy.getDay()] + '</span><span class="cal-mes">' + meses[hoy.getMonth()] + ' de ' + hoy.getFullYear() + '</span></div></div>' +
+     '<div class="cal-cab"><button type="button" data-cal="-1" aria-label="Mes anterior">‹</button><span>' + meses[vM] + ' de ' + vY + '</span><button type="button" data-cal="1" aria-label="Mes siguiente">›</button></div>' +
+     '<div class="cal-sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>' +
+     '<div class="cal-dias">' + celdas + '</div>';
+    box.querySelector('[data-cal="-1"]').onclick = function (e) { e.stopPropagation(); vM--; if (vM < 0) { vM = 11; vY--; } pintarCal(); };
+    box.querySelector('[data-cal="1"]').onclick = function (e) { e.stopPropagation(); vM++; if (vM > 11) { vM = 0; vY++; } pintarCal(); };
+   };
+   pintarCal();
+   btnCal.addEventListener('click', function (e) {
+    e.stopPropagation();
+    pop.hidden = !pop.hidden;
+    btnCal.setAttribute('aria-expanded', String(!pop.hidden));
+   });
+   document.addEventListener('click', function (e) {
+    if (!pop.hidden && !pop.contains(e.target) && e.target !== btnCal) {
+     pop.hidden = true; btnCal.setAttribute('aria-expanded', 'false');
+    }
+   });
   }
  }
  function revelar() {
