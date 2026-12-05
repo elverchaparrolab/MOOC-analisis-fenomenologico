@@ -83,7 +83,7 @@
  var src = (document.currentScript && document.currentScript.src) || '';
  var base = src ? src.replace(/barra\.js.*$/, '') : '';
  if (base && !document.querySelector('link[href*="rediseno.css"]')) {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261204b';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261204c';
   document.head.appendChild(l);
  }
  root.classList.add('ec-rediseno');
@@ -96,8 +96,8 @@
    var marca = barra.querySelector('.ec-marca');
    if (marca) {
     marca.href = 'https://elverchaparro.com/';
-    var t = [].filter.call(marca.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
-    if (t) t.textContent = 'Elver Chaparro LAB';
+    marca.setAttribute('aria-label', 'Investigium Lab · Elver Chaparro Cardozo');
+    marca.innerHTML = '<svg class="ec-logo-vec" viewBox="0 0 185 30" width="166" height="27" role="img" aria-hidden="true"><text x="0" y="22" font-family="Alegreya, Georgia, serif" font-size="22" font-weight="600" letter-spacing="-0.2" fill="#1E1F22">Investigium <tspan font-style="italic" font-weight="500" fill="#2E6B47">Lab</tspan></text></svg>';
    }
    var nav = barra.querySelector('nav');
    if (nav) nav.innerHTML = '<a href="https://elverchaparro.com/metodologias/">Laboratorios</a><a href="https://atlasiconoclash.org/">Atlas Icono<em>clash</em></a><a href="https://elverchaparro.com/">Sitio principal</a>';
@@ -134,9 +134,9 @@
 (function () {
  if (!document.documentElement.classList.contains('ec-rediseno') && !/investigium\.github\.io|ruta-investigacion-ia|libro-prompts-matriz|qualitative-analysis|MOOC-analisis-fenomenologico|ruta-teoria-fundamentada|static\/acd|rizoma-e-investigacion/.test(location.hostname + location.pathname)) return;
  var src = (document.currentScript && document.currentScript.src) || '';
- var base = src ? src.replace(/barra\.js.*$/, '') : '';
+ var base = src ? src.replace(/barra\.js.*$/, '') : 'identidad/';
  function sello() {
-  if (!base || document.querySelector('.ec-investigium')) return;
+  if (document.querySelector('.ec-investigium')) return;
   var pies = [].filter.call(document.querySelectorAll('footer'), function (f) { return !f.closest('article,.excard,.card,details'); });
   var pie = pies[pies.length - 1] || document.querySelector('main') || document.body;
   var d = document.createElement('div'); d.className = 'ec-investigium';
