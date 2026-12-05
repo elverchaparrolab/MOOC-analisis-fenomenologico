@@ -153,3 +153,24 @@ html.ec-rediseno .ec-investigium{display:flex;align-items:center;gap:24px;max-wi
 html.ec-rediseno .ec-investigium img{width:150px;height:auto;flex:0 0 auto;filter:none}
 html.ec-rediseno .ec-investigium p{margin:0;font-size:15px;line-height:1.55;color:#1E1F22}
 @media(max-width:560px){html.ec-rediseno .ec-investigium{flex-direction:column;text-align:center;gap:12px}}
+
+/* Ajustes UX y tactiles para iPadOS y tablets Android (2026-12-05) */
+html.ec-rediseno .pv{overflow:clip!important}
+html.ec-rediseno .bot-panel{max-height:calc(100dvh - 120px)!important}
+html.ec-rediseno .side{max-height:calc(100dvh - 30px)!important}
+html.ec-rediseno .confirm-dialog{max-height:calc(100dvh - 32px)!important}
+
+@media(max-width:1180px),(pointer:coarse){
+ html.ec-rediseno :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:max(16px,1rem)!important;min-height:44px}
+ html.ec-rediseno :is(.ec-identidad .ec-idioma a,.idioma button,.idioma a,#tema,.tema,.az button,.zoomctl button,.cal-nav,.bot-cerrar,.bot-abrir,.ayuda-btn,.btn.peq,.tabs button,[role=tab],.lab-header nav a,.ec-identidad nav a){min-height:44px!important;min-width:44px;display:inline-flex!important;align-items:center;justify-content:center}
+ html.ec-rediseno .bot-abrir{bottom:calc(20px + env(safe-area-inset-bottom))!important}
+ html.ec-rediseno .voz-mini{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+}
+
+@media(max-width:1080px){
+ html.ec-rediseno :is(.tabs,[role=tablist],nav.top ul){flex-wrap:wrap!important;overflow-x:visible!important}
+}
+
+@media(hover:none){
+ html.ec-rediseno :is(.circ,.herr,.paso-r>a,.ubox,.pj-map .n,.m-nodo):hover{transform:none!important}
+}
