@@ -20,7 +20,7 @@ html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(.ec-portada,
  --band:#ECE9E2;--band-fg:#1E1F22;--band-soft:#ECE9E2;
  --r-bg:#F4F2ED;--r-ink:#1E1F22;--r-text:#2C2D30;--r-muted:#5E5C57;--r-panel:#ECE9E2;--r-line:#D8D4CC;--r-blue:#1E1F22;--r-blue-soft:#ECE9E2;
  --pv-ink:#1E1F22;--pv-text:#2C2D30;--pv-muted:#5E5C57;--pv-bg:#F4F2ED;--pv-panel:#ECE9E2;--pv-line:#D8D4CC;--pv-brand:#1E1F22;--pv-brand-soft:#ECE9E2;
- --light:#F4F2ED;--lightgray:#D8D4CC;--gray:#8A867E;--darkgray:#2C2D30;--dark:#1E1F22;--secondary:#1E1F22;--tertiary:#B23A2E;--highlight:#ECE9E2;--textHighlight:#F5E4E1;
+ --light:#F4F2ED;--lightgray:#D8D4CC;--gray:#8A867E;--darkgray:#2C2D30;--dark:#1E1F22;--secondary:#1E1F22;--tertiary:#992B25;--highlight:#ECE9E2;--textHighlight:#F5E4E1;
 }
 html.ec-rediseno body{font-family:"Alegreya Sans",Arial,sans-serif!important;font-size:1.06rem}
 html.ec-rediseno :is(h1,h2,h3,h4,h5,.lead,.article-title,.page-title,.brand b){font-family:"Alegreya",Georgia,serif!important;letter-spacing:0!important;font-weight:500!important}
@@ -83,7 +83,7 @@ html.ec-rediseno .brand svg,html.ec-rediseno .brand .brand-icon{display:none!imp
 @media(max-width:600px){html.ec-rediseno .ec-lab-chip{font-size:.8rem;padding:2px 10px}}
 
 /* Etiquetas: sin mayúsculas sostenidas ni monoespaciado */
-html.ec-rediseno :is(.eb,.eyebrow,.kicker,.tag,.etiqueta,.section-label,.label-mono){font-family:"Alegreya",Georgia,serif!important;text-transform:none!important;letter-spacing:0!important;font-style:italic;font-size:1rem!important;color:#5E5C57!important;font-weight:400!important}
+html.ec-rediseno :is(.eb,.eyebrow,.kicker,.tag,.etiqueta,.section-label,.label-mono){font-family:"Alegreya Sans",system-ui,sans-serif!important;text-transform:uppercase!important;letter-spacing:0.09em!important;font-style:normal!important;font-size:0.78rem!important;color:#992B25!important;font-weight:600!important}
 
 /* Avisos y tarjetas: sin borde de acento de color */
 html.ec-rediseno :is(.notice,.review,.note,.callout,.aviso,.nota){border-left-color:#D8D4CC!important;border-top-color:#D8D4CC!important}
