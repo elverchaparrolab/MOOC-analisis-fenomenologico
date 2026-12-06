@@ -206,7 +206,7 @@
   var pie = pies[pies.length - 1] || document.querySelector('main') || document.body;
   var d = document.createElement('div'); d.className = 'ec-investigium';
   d.innerHTML = '<img src="' + base + 'logo-praxis-investigia.svg" alt="Praxis Investigia, consultoría en investigación cualitativa" width="210" height="34">' +
-   '<p>Este laboratorio hace parte de <b>Praxis Investigia</b>, la línea de investigación cualitativa y consultoría académica de Elver Chaparro Cardozo.</p>';
+   '<p><span style="font-family:monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3E4046">PRAXIS INVESTIGIA · <a href=\"https://elverchaparro.com\" style=\"color:inherit\">ELVER CHAPARRO</a> · INVESTIGACIÓN CUALITATIVA</span></p>';
   (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(d);
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sello); else sello();
