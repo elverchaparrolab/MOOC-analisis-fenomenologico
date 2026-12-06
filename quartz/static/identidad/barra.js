@@ -205,8 +205,8 @@
   var pies = [].filter.call(document.querySelectorAll('footer'), function (f) { return !f.closest('article,.excard,.card,details'); });
   var pie = pies[pies.length - 1] || document.querySelector('main') || document.body;
   var d = document.createElement('div'); d.className = 'ec-investigium';
-  d.innerHTML = '<img src="' + base + 'logo-investigium-lab.svg" alt="Investigium Lab, consultoría en investigación cualitativa" width="210" height="34">' +
-   '<p>Este laboratorio hace parte de <b>Investigium Lab</b>, la línea de servicios de investigación académica de Elver Chaparro Cardozo.</p>';
+  d.innerHTML = '<img src="' + base + 'logo-praxis-investigia.svg" alt="Praxis Investigia, consultoría en investigación cualitativa" width="210" height="34">' +
+   '<p>Este laboratorio hace parte de <b>Praxis Investigia</b>, la línea de investigación cualitativa y consultoría académica de Elver Chaparro Cardozo.</p>';
   (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(d);
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sello); else sello();
