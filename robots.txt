@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elverchaparrolab.github.io/MOOC-analisis-fenomenologico/sitemap.xml
