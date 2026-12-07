@@ -104,7 +104,7 @@
    barra.dataset.rediseno = '1';
    var marca = barra.querySelector('.ec-marca');
    if (marca) {
-    marca.href = 'https://elverchaparro.com/';
+    marca.href = 'https://investigalab.com/';
     marca.setAttribute('aria-label', 'Investiga Lab · Elver Chaparro Cardozo');
     marca.innerHTML = '<svg class="ec-logo-vec" viewBox="0 0 228 32" width="194" height="27" role="img" aria-hidden="true"><g transform="translate(2,1) scale(0.32)"><path d="M46 12 A36 36 0 1 0 74 71" fill="none" stroke="#1E1F22" stroke-width="6.5" stroke-linecap="round"/><path d="M58 29 A21 21 0 1 0 36 67" fill="none" stroke="#4D5057" stroke-width="5.5" stroke-linecap="round"/><circle cx="48" cy="48" r="7.5" fill="#992B25"/></g><text x="36" y="23" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" letter-spacing="-0.2" fill="#1E1F22">Investiga <tspan font-style="italic" font-weight="500" fill="#992B25">Lab</tspan></text></svg>';
    }
@@ -205,7 +205,7 @@
   var pies = [].filter.call(document.querySelectorAll('footer'), function (f) { return !f.closest('article,.excard,.card,details'); });
   var pie = pies[pies.length - 1] || document.querySelector('main') || document.body;
   var d = document.createElement('div'); d.className = 'ec-investigium';
-  d.innerHTML = '<img src="' + base + 'logo-investiga-lab.svg" alt="Investiga Lab, consultoría en investigación cualitativa" width="230" height="57">' +
+  d.innerHTML = '<a href="https://investigalab.com/"><img src="' + base + 'logo-investiga-lab.svg" alt="Investiga Lab, consultoría en investigación cualitativa" width="230" height="57"></a>' +
    '<p><span style="font-family:monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3E4046">INVESTIGA LAB · <a href=\"https://elverchaparro.com\" style=\"color:inherit\">ELVER CHAPARRO</a> · INVESTIGACIÓN CUALITATIVA</span></p>';
   (pie.querySelector('.wrap,.container,.inner') || pie).appendChild(d);
  }
