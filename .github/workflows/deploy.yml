@@ -32,7 +32,7 @@ jobs:
       - name: Poner el Laboratorio como página de inicio
         run: cp laboratorio/index.html public/index.html
       - name: Subir el sitio
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
