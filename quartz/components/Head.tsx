@@ -91,6 +91,10 @@ export default (() => {
 
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"LearningResource\", \"name\": \"Laboratorio de análisis fenomenológico · Investiga Lab\", \"description\": \"Aplicación para analizar una entrevista o un relato desde la fenomenología hermenéutica de van Manen.\", \"url\": \"https://elverchaparrolab.github.io/MOOC-analisis-fenomenologico/\", \"inLanguage\": \"es\", \"isAccessibleForFree\": true, \"author\": {\"@type\": \"Person\", \"name\": \"Elver Chaparro Cardozo\", \"url\": \"https://elverchaparro.com/\", \"@id\": \"https://elverchaparro.com/#elver\", \"sameAs\": [\"https://orcid.org/0000-0001-8734-1534\", \"https://scholar.google.com/citations?user=ZXOKubwAAAAJ\", \"https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000472603\", \"https://www.researchgate.net/profile/Elver-Chaparro-Cardozo\", \"https://www.linkedin.com/in/elver-chaparro-26544a100/\", \"https://github.com/elverchaparrolab\", \"https://atlasiconoclash.org/\"]}}" }}
+        />
         <meta name="generator" content="Quartz" />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
