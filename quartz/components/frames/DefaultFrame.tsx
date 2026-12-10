@@ -38,7 +38,7 @@ export const DefaultFrame: PageFrame = {
               <a href="https://x.com/investigiumlab">X</a>
               <a href="https://wa.me/573115376326">WhatsApp</a>
               <a href="mailto:investigium.lab@gmail.com">Correo</a>
-              <a href="https://scholar.google.com/citations?hl=es&user=ZXOKubwAAAAJ">Google Scholar</a>
+              <a href="https://scholar.google.com/citations?user=ZXOKubwAAAAJ&hl=es">Google Scholar</a>
               <a href="https://www.researchgate.net/profile/Elver-Chaparro-Cardozo">ResearchGate</a>
             </nav>
           </section>
