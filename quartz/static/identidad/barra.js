@@ -92,7 +92,7 @@
  var src = (document.currentScript && document.currentScript.src) || '';
  var base = src ? src.replace(/barra\.js.*$/, '') : '';
  if (base && !document.querySelector('link[href*="rediseno.css"]')) {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261210n';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'rediseno.css?v=20261210c';
   document.head.appendChild(l);
  }
  root.classList.add('ec-rediseno');

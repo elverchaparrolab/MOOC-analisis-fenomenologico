@@ -237,7 +237,7 @@ html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(.ec-portada,
   --r-bg:#FFFFFF!important;--r-ink:#17181A!important;--r-text:#333333!important;--r-muted:#666666!important;--r-panel:#EEEEEE!important;--r-line:#DDDDDD!important;--r-blue:#17181A!important;--r-blue-soft:#EEEEEE!important;
   --pv-ink:#17181A!important;--pv-text:#333333!important;--pv-muted:#666666!important;--pv-bg:#FFFFFF!important;--pv-panel:#EEEEEE!important;--pv-line:#DDDDDD!important;--pv-brand:#17181A!important;--pv-brand-soft:#EEEEEE!important;
   --light:#FFFFFF!important;--lightgray:#DDDDDD!important;--gray:#8A8A8A!important;--darkgray:#333333!important;--dark:#17181A!important;--secondary:#17181A!important;--tertiary:#992B25!important;--highlight:#EEEEEE!important;--textHighlight:#F6E9E8!important;
-  --lab:#EEEEEE!important;
+  
   background-color:#FFFFFF!important;
 }
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) :is(.ec-portada,.ec-navegacion),
@@ -285,3 +285,79 @@ html.ec-rediseno body a{border-radius:0!important}
 html.ec-rediseno .volver{min-height:44px!important;display:inline-flex!important;align-items:center}
 html.ec-rediseno .wrap>footer{box-shadow:0 0 0 100vmax #EEEEEE!important}
 html.ec-rediseno:not([data-theme=dark]):not([saved-theme=dark]) body :is(footer,.lab-footer){background:#EEEEEE!important;color:#333333!important}
+
+/* Capa de color por laboratorio 2026-12-10 · Color propio de cada laboratorio sobre la base neutra.
+   No cambia el fondo ni la tipografía. Cada laboratorio tiene tres tonos derivados de su color (--lab, que fija barra.js):
+   vivo (--lab): barra superior, paso actual, números, tarjeta abierta;
+   suave (--lab-suave): franja del laboratorio, pasos recorridos, fondos de chips;
+   tinta (--lab-tinta): iconos, rótulos y botones, con contraste suficiente sobre el fondo.
+   Referencia: sistema tonal de lasalle.edu.co (un color, su versión clara y su versión oscura). */
+
+html.ec-rediseno{
+  --lab-tinta:color-mix(in oklch, var(--lab) 50%, #000);
+  --lab-suave:color-mix(in srgb, var(--lab) 20%, #fff);
+  --lab-medio:color-mix(in srgb, var(--lab) 55%, #fff);
+}
+
+/* 1. Barras superiores */
+html.ec-rediseno .ec-identidad{border-top:6px solid var(--lab-tinta)!important}
+html.ec-rediseno .ec-identidad nav a[href*="metodologias"]{box-shadow:inset 0 -3px 0 var(--lab)!important}
+html.ec-rediseno:not([data-theme=dark]) .ec-lab-banda{background:var(--lab)!important}
+html.ec-rediseno .ec-lab-banda,html.ec-rediseno .ec-lab-banda *{color:#17181A!important}
+html.ec-rediseno .ec-lab-banda .ec-lab-kicker{color:#17181A!important;opacity:.75}
+html.ec-rediseno .ec-lab-banda .ec-contador-top,html.ec-rediseno .ec-lab-banda .ec-cal-btn{background:rgba(255,255,255,.55)!important;border-color:transparent!important}
+html.ec-rediseno .ec-lab-banda .ec-c svg,html.ec-rediseno .ec-lab-banda .ec-c b,html.ec-rediseno .ec-cal-btn svg{color:var(--lab-tinta)!important}
+html.ec-rediseno .ec-lab-banda .ec-contador-top,html.ec-rediseno .ec-cal-btn{border-radius:999px!important}
+html.ec-rediseno .ec-identidad .ec-idioma a[aria-current]{background:var(--lab-tinta)!important}
+
+/* 2. Tarjetas de módulos: no planas, con número de color */
+html.ec-rediseno .mods .mod{border:0!important;border-radius:12px!important;
+  box-shadow:0 1px 2px rgba(23,24,26,.06),0 4px 14px rgba(23,24,26,.07)!important;transition:box-shadow .2s ease,transform .2s ease}
+html.ec-rediseno .mods .mod:hover{box-shadow:0 2px 4px rgba(23,24,26,.08),0 8px 22px rgba(23,24,26,.10)!important;transform:translateY(-2px)}
+html.ec-rediseno .mods .mod .n{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--lab);color:#17181A!important;font-weight:700}
+html.ec-rediseno .mods .mod .nv{color:var(--lab-tinta)!important}
+html.ec-rediseno .mods .mod[aria-expanded="true"],html.ec-rediseno .mods .mod[aria-pressed="true"],html.ec-rediseno .mods .mod.on{background:var(--lab-suave)!important;box-shadow:inset 0 0 0 2px var(--lab)!important}
+
+/* 3. Cómo se trabaja: el recorrido numerado con el color del laboratorio */
+html.ec-rediseno .flujo .paso{border:0!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(23,24,26,.06),0 4px 14px rgba(23,24,26,.07)!important}
+html.ec-rediseno .flujo .paso::before,html.ec-rediseno .flujo .paso > span:first-child,html.ec-rediseno .flujo .paso .num{background:var(--lab)!important;color:#17181A!important}
+
+/* 4. Pasos del laboratorio: el color muestra el avance */
+html.ec-rediseno .pasos button{border-radius:999px!important;transition:background-color .2s ease,border-color .2s ease}
+html.ec-rediseno .pasos button b{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-right:6px;border-radius:999px;background:var(--lab-suave);color:var(--lab-tinta)}
+html.ec-rediseno .pasos button:has(~ button[aria-selected="true"]){background:var(--lab-suave)!important;border-color:var(--lab-medio)!important;color:#17181A!important}
+html.ec-rediseno .pasos button:has(~ button[aria-selected="true"]) b{background:var(--lab);color:#17181A}
+html.ec-rediseno .pasos button[aria-selected="true"]{background:var(--lab)!important;border-color:var(--lab)!important;color:#17181A!important;font-weight:700}
+html.ec-rediseno .pasos button[aria-selected="true"] b{background:#fff;color:#17181A}
+
+/* 5. Encabezado de cada módulo y apoyos */
+html.ec-rediseno header.ph .eb{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--lab-suave);color:var(--lab-tinta)!important}
+html.ec-rediseno a.apoyo{text-decoration-color:var(--lab)!important;text-decoration-thickness:2px}
+html.ec-rediseno .ejemplo .lbl{color:var(--lab-tinta)!important}
+
+/* 6. Botones */
+html.ec-rediseno .btn:not(.sec){background:var(--lab-tinta)!important;border-color:var(--lab-tinta)!important;color:#fff!important;border-radius:999px!important}
+html.ec-rediseno .btn.sec{color:var(--lab-tinta)!important;border-color:var(--lab-medio)!important;border-radius:999px!important}
+html.ec-rediseno .btn.sec:hover{background:var(--lab-suave)!important}
+
+/* 7. Barras de progreso y foco */
+html.ec-rediseno progress{accent-color:var(--lab-tinta)}
+html.ec-rediseno :focus-visible{outline-color:var(--lab-tinta)!important}
+
+/* 8. Pestañas generales (Modelos, IA): la pestaña activa en color vivo */
+html.ec-rediseno [role=tablist]:not(.pasos) [role=tab]{border-radius:999px!important}
+html.ec-rediseno [role=tablist]:not(.pasos) [role=tab][aria-selected="true"]{background:var(--lab)!important;color:#17181A!important;border-color:var(--lab)!important;box-shadow:none!important;font-weight:700}
+html.ec-rediseno [role=tablist]:not(.pasos) [role=tab]:not([aria-selected="true"]):hover{background:var(--lab-suave)!important}
+
+/* 9. Rótulos, números y tarjetas de Modelos e IA */
+html.ec-rediseno .eyebrow,html.ec-rediseno .eb{color:var(--lab-tinta)!important}
+html.ec-rediseno .num,html.ec-rediseno .pr-n{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:var(--lab)!important;color:#17181A!important;font-weight:700}
+html.ec-rediseno .fcard,html.ec-rediseno .pj-card,html.ec-rediseno .tj,html.ec-rediseno .paso{border-radius:12px!important;border-color:transparent!important;box-shadow:0 1px 2px rgba(23,24,26,.06),0 4px 14px rgba(23,24,26,.07)!important}
+html.ec-rediseno .chip[aria-pressed="true"],html.ec-rediseno .chip.on,html.ec-rediseno .seg [aria-pressed="true"],html.ec-rediseno .seg .on{background:var(--lab)!important;color:#17181A!important;border-color:var(--lab)!important}
+html.ec-rediseno .btn.primario{background:var(--lab-tinta)!important;border-color:var(--lab-tinta)!important;color:#fff!important;border-radius:999px!important}
+
+/* 10. Paso 0 y barra inferior del móvil */
+html.ec-rediseno .pv-num.zero{background:var(--lab)!important;border-color:var(--lab)!important;color:#17181A!important}
+html.ec-rediseno .tabbar{border-top:3px solid var(--lab)!important}
+html.ec-rediseno .tabbar a[aria-current] svg{background:var(--lab)!important;color:#17181A!important;border-radius:999px}
+html.ec-rediseno .tabbar a[aria-current]{color:#17181A!important;font-weight:700}
