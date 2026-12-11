@@ -41,8 +41,8 @@ Un **análisis fenomenológico breve** de un relato (entrevista a Tomás) con:
 7. Descripción temática de un tema, bitácora de escritura y preguntas para el círculo validador (S8).
 
 ## Fuentes del curso
-- Van Manen, M. (2003). *Investigación educativa y experiencia vivida: Ciencia humana para una pedagogía de la acción y la sensibilidad*. Idea Books. Las páginas se citan por apartado.
-- Bevan, M. (2014). A method of phenomenological interviewing. *Qualitative Health Research, 24*(1), 136-144. https://doi.org/10.1177/1049732313519710
+- Bevan, M. T. (2014). A method of phenomenological interviewing. *Qualitative Health Research, 24*(1), 136-144. https://doi.org/10.1177/1049732313519710
+- Errasti-Ibarrondo, B., Jordán, J. A., Díez-Del-Corral, M. P., y Arantzamendi, M. (2018). Conducting phenomenological research: Rationalizing the methods and rigour of the phenomenology of practice. *Journal of Advanced Nursing, 74*(7), 1723-1734. https://doi.org/10.1111/jan.13569
 - Sundler, A. J., Lindberg, E., Nilsson, C., y Palmér, L. (2019). Qualitative thematic analysis based on descriptive phenomenology. *Nursing Open, 6*, 733-739. https://doi.org/10.1002/nop2.275
-- Errasti-Ibarrondo, M. B., Jordán-Sierra, J. A., Pérez-Díez-del Corral, M., y Arantzamendi-Solabarrieta, M. (2018). Conducting phenomenological research: Rationalizing the methods and rigour of the phenomenology of practice. *Journal of Advanced Nursing, 74*(7), 1723-1734. https://doi.org/10.1111/jan.13569
+- Van Manen, M. (2003). *Investigación educativa y experiencia vivida: Ciencia humana para una pedagogía de la acción y la sensibilidad*. Idea Books. Las páginas se citan por apartado.
 - Entrevista a Tomás (seudónimo), transcripción Jefferson (borrador). Se usa solo la transcripción; las líneas marcadas como dudosas no se usan como evidencia.
